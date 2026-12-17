@@ -1,0 +1,350 @@
+/* Shared reading rhythm for the archive, project and speaker pages. */
+#page-view {
+  --folio-space: clamp(48px, 6.5vw, 108px);
+  --folio-gutter: clamp(24px, 4.8vw, 80px);
+  --folio-small: .84rem;
+  --folio-heading: clamp(1.4rem, 2.35vw, 2.35rem);
+  --folio-meta: var(--mono), var(--sans);
+  min-height: 72vh;
+}
+
+#page-view :is(h1, h2, h3, p, dd, a, summary) { overflow-wrap: break-word; }
+#page-view :is(.filters, .work-actions, .bio-sources, .socials) { max-width: 100%; }
+#page-view :is(.portfolio-index, .portfolio-spread, .invite-followup, .about-layout, .profile-history) > * { min-width: 0; }
+#page-view :is(.text-link, .primary) { white-space: normal; }
+#page-view .arrow { display: inline-block; }
+#page-view :is(.archive-heading, .observation-guides h2, .journal-intro h2, .profile-history h2,
+               .speaker-bio h2, .invite-contact h2, .portfolio-notes h2) {
+  margin: 0 0 .85em;
+  font-size: var(--folio-heading);
+  font-weight: 590;
+  line-height: 1.28;
+  letter-spacing: -.045em;
+}
+
+/* Work index: uneven image spreads with titles outside the image. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px clamp(16px, 2.15vw, 32px);
+  align-items: baseline;
+  padding: 0 0 10px;
+  margin-bottom: clamp(22px, 3.3vw, 58px);
+  border-bottom: 1px solid var(--line);
+}
+.filters button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  min-height: 44px;
+  padding: 7px 0;
+  font: inherit;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.filters button[aria-pressed="true"] { color: var(--text); font-weight: 650; }
+.filters button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  inset-inline: 0;
+  height: 2px;
+  background: currentColor;
+}
+.portfolio-index {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(46px, 6.5vw, 104px) clamp(10px, 1.3vw, 22px);
+  align-items: start;
+}
+.portfolio-index .work-card {
+  display: grid;
+  grid-column: span 7;
+  grid-template: "image image" auto "medium arrow" auto "caption caption" auto / minmax(0, 1fr) auto;
+  align-items: baseline;
+  color: var(--text);
+  text-decoration: none;
+}
+.portfolio-index .work-card:nth-child(4n + 2),
+.portfolio-index .work-card:nth-child(4n + 3) { grid-column: span 5; }
+.portfolio-index .work-card:nth-child(even) { margin-top: clamp(24px, 4.5vw, 86px); }
+.portfolio-thumb {
+  grid-area: image;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(370px, 45vw, 720px);
+  object-fit: contain;
+  object-position: left bottom;
+  margin-bottom: clamp(13px, 1.25vw, 22px);
+}
+.portfolio-medium {
+  grid-area: medium;
+  align-self: center;
+  font-size: var(--folio-small);
+  color: var(--muted);
+}
+.work-card > .arrow { grid-area: arrow; font-size: 1.25rem; color: var(--body); }
+.portfolio-row-title { grid-area: caption; }
+.portfolio-row-title h2 {
+  color: var(--text);
+  margin: .16em 0 .23em;
+  font-size: clamp(1.45rem, 2.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.23;
+  letter-spacing: -.05em;
+}
+.portfolio-row-title > span, .portfolio-detail figcaption { color: var(--muted); font-size: var(--folio-small); line-height: 1.7; }
+.portfolio-row-title p { margin: .65em 0 0; max-width: 36em; font-size: .94rem; line-height: 1.8; color: var(--body); }
+
+/* Each project gets a large view and a separate, readable set of credits. */
+.portfolio-detail { margin-top: clamp(30px, 4.4vw, 72px); }
+.portfolio-heading { border-bottom: 1px solid var(--line); padding-bottom: clamp(22px, 3vw, 46px); }
+.portfolio-heading h1,
+.journal-guide h1 {
+  margin: 0;
+  color: var(--text);
+  max-width: 19em;
+  font: 600 clamp(2.3rem, 5vw, 5.8rem)/1.13 var(--display), var(--sans);
+  letter-spacing: -.055em;
+}
+.portfolio-byline { display: flex; flex-wrap: wrap; gap: 4px 1.4em; margin-top: 18px; align-items: baseline; }
+.portfolio-byline > span { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.portfolio-byline .portfolio-credit { color: var(--body); }
+.portfolio-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, .88fr);
+  align-items: start;
+  gap: var(--folio-gutter);
+  padding-top: clamp(24px, 3vw, 48px);
+}
+.portfolio-spread figure { margin: 0; }
+.portfolio-spread figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(80vh, 890px);
+  object-fit: contain;
+  object-position: left center;
+}
+.portfolio-spread figcaption { max-width: 47em; margin-top: 12px; }
+.portfolio-notes p, .session-summary, .guide-intro,
+.invite-followup p, .about-text p, .profile-history p, .journal-intro p {
+  margin: 0;
+  color: var(--body);
+  font: 400 clamp(.96rem, 1.05vw, 1.12rem)/1.93 var(--sans);
+  max-width: 43em;
+}
+.portfolio-facts { margin: 1.7rem 0; }
+.portfolio-facts > div {
+  display: grid;
+  grid-template-columns: 4.8em minmax(0, 1fr);
+  gap: 1em;
+  border-top: 1px solid var(--line);
+  padding: .8em 0;
+  font-size: .91rem;
+  line-height: 1.75;
+}
+.portfolio-facts dt { color: var(--muted); }
+.portfolio-facts dd { margin: 0; color: var(--body); }
+.portfolio-notes .work-actions { margin-top: 20px; }
+
+/* Archives are typeset as an index: source, main text, original link. */
+#page-view {
+  --date-column: clamp(150px, 19vw, 272px);
+  --entry-gap: clamp(18px, 3.2vw, 52px);
+}
+.entry-list { border-top: 1px solid var(--line-strong); }
+.entry-list > p { color: var(--muted); padding: 24px 0; }
+.entry {
+  display: grid;
+  grid-template-columns: var(--date-column) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 var(--entry-gap);
+  padding: clamp(22px, 2.3vw, 38px) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.entry h2 {
+  font-size: clamp(1.16rem, 1.85vw, 2rem);
+  line-height: 1.48;
+  font-weight: 570;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.entry p { margin: .45em 0 0; max-width: 52em; color: var(--body); line-height: 1.85; font-size: .93rem; }
+.entry p.entry-original-title { font-size: var(--folio-small); color: var(--muted); }
+.entry-meta { display: grid; gap: .4em; color: var(--muted); font-size: var(--folio-small); line-height: 1.6; }
+.entry-meta time, .result-count, .profile-evidence time, .honor-list time {
+  font-family: var(--folio-meta);
+  font-variant-numeric: tabular-nums;
+}
+.entry > .arrow { color: var(--muted); font-size: 1.3rem; line-height: 1; }
+.entry-group { border-bottom: 1px solid var(--line); }
+.entry-group > .entry { border: 0; padding-bottom: 5px; }
+.entry-group .entry-related {
+  margin: 0 0 20px calc(var(--date-column) + var(--entry-gap));
+  padding: 0;
+}
+.archive-tools {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: var(--folio-small);
+}
+.archive-tools label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.archive-tools input {
+  width: min(100%, 23rem);
+  min-height: 44px;
+  color: var(--text);
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  padding: 7px 2px;
+}
+.archive-tools input::placeholder { color: var(--muted); }
+.editorial-back { margin-bottom: 24px; }
+.interview-guide-link { margin: 0 0 clamp(28px, 3vw, 48px); }
+.journal-guide header, .journal-lede, .observation-guides { margin-bottom: var(--folio-space); }
+.journal-guide header { margin-top: clamp(28px, 4.4vw, 72px); }
+.journal-guide h1 { margin-top: .22em; }
+.guide-audience, .session-audience { font-size: .9rem; color: var(--muted); line-height: 1.75; }
+.guide-audience { margin: 1.6em 0 .75em; }
+.journal-guide > .work-actions { margin-top: 2rem; }
+.journal-intro { margin-bottom: 28px; }
+.journal-lede .entry:first-of-type { border-top: 1px solid var(--line); }
+.journal-lede .entry-list .entry:first-of-type { border-top: 0; }
+.observation-guides ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 0 clamp(22px, 3.5vw, 58px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.observation-guides a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  border-top: 1px solid var(--line-strong);
+  padding: 17px 0;
+  color: var(--text);
+}
+.observation-guides small { grid-column: 1/-1; color: var(--muted); font-size: var(--folio-small); line-height: 1.6; }
+.observation-guides strong { font-weight: 570; font-size: clamp(1.06rem, 1.44vw, 1.54rem); line-height: 1.5; }
+
+/* The person and their record: the illustration stays beside the biography. */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 43rem) minmax(120px, 19rem);
+  grid-template-areas: "bio portrait";
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--folio-gutter);
+}
+.about-portrait { grid-area: portrait; }
+.about-portrait img { display: block; max-width: 100%; width: auto; max-height: clamp(180px, 23vw, 300px); margin: 0 auto; }
+.about-text { grid-area: bio; }
+.about-text h2 { margin: 0; font-size: clamp(2rem, 4.5vw, 4.6rem); font-weight: 590; line-height: 1.14; letter-spacing: -.065em; }
+.about-text > strong { display: block; margin: 12px 0 20px; color: var(--muted); font-size: 1rem; font-weight: 500; }
+.about-text .work-actions { margin-top: 22px; }
+.profile-history, .invite-followup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(34px, 7vw, 118px);
+  margin-top: var(--folio-space);
+}
+.profile-history > section, .invite-followup > section, #page-view > .speaker-bio {
+  border-top: 1px solid var(--line-strong);
+  padding-top: clamp(20px, 2.6vw, 40px);
+}
+#page-view > .speaker-bio { margin-top: var(--folio-space); }
+.profile-history p + p { margin-top: .8em; }
+.profile-history .text-link { margin: 13px 0 24px; }
+.profile-history ul { margin: 0; padding: 0; list-style: none; }
+.profile-drawer { border-top: 1px solid var(--line); }
+.profile-drawer summary { display: list-item; min-height: 48px; padding: 15px 0; font-weight: 580; cursor: pointer; }
+.profile-drawer summary::marker { font-size: .72em; color: var(--muted); }
+.profile-drawer summary span { color: var(--muted); font: .82rem var(--folio-meta); margin-left: .85em; }
+.profile-drawer li, .profile-evidence li { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.profile-drawer li:last-child { border-bottom: 0; }
+.profile-drawer strong { font-size: .98rem; font-weight: 550; line-height: 1.65; }
+.profile-drawer small, .profile-evidence time, .honor-list time { display: block; color: var(--muted); font-size: var(--folio-small); line-height: 1.65; }
+.honor-list li { display: grid; grid-template-columns: 3.8em minmax(0, 1fr); align-items: baseline; gap: 10px; }
+.profile-evidence a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 15px; align-items: baseline; line-height: 1.65; }
+.profile-evidence time { grid-column: 1/-1; }
+.profile-evidence li:first-child { padding-top: 0; }
+.profile-evidence .arrow { color: var(--muted); }
+
+/* Speaker enquiries: clear topics first, then one quiet contact area. */
+.invite-sessions { border-top: 1px solid var(--line-strong); }
+.invite-session {
+  display: grid;
+  grid-template-columns: minmax(150px, .57fr) minmax(0, 1.5fr);
+  gap: var(--folio-gutter);
+  padding: clamp(26px, 3.6vw, 62px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.session-audience { margin: .25em 0 0; }
+.invite-session h2 { max-width: 22em; margin: 0 0 .48em; font-size: clamp(1.45rem, 2.6vw, 2.8rem); font-weight: 580; line-height: 1.38; letter-spacing: -.045em; }
+.invite-session .bio-sources { margin-top: 15px; }
+.invite-sessions + .interview-guide-link { margin-top: 20px; }
+.invite-contact h3 { margin: 24px 0 5px; font-size: .88rem; font-weight: 480; color: var(--muted); }
+.email-address { display: inline-block; color: var(--text); font-size: clamp(1.13rem, 1.85vw, 2rem); line-height: 1.6; overflow-wrap: anywhere; }
+.copy-row, .socials { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; }
+.copy-row { margin: 12px 0 15px; }
+.copy-row button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+.copy-row [role="status"] { color: var(--muted); font-size: var(--folio-small); }
+.socials a { display: inline-flex; align-items: center; min-height: 44px; color: var(--body); font-size: .95rem; }
+.socials a:hover, .profile-history a:hover, .email-address:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+@media (hover: hover) {
+  .filters button:hover, .copy-row button:hover { color: var(--text); border-color: var(--text); }
+  .work-card:hover h2, .entry:hover h2, .observation-guides a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .17em; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #page-view :is(.work-card, .entry, .profile-evidence a) > .arrow { transition: transform .2s ease-out; }
+  #page-view :is(.work-card, .entry, .profile-evidence a):hover > .arrow { transform: translate(3px, -3px); }
+}
+@media (max-width: 760px) {
+  .portfolio-index { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .portfolio-index .work-card:nth-child(n) { grid-column: auto; margin-top: 0; }
+  .portfolio-thumb { max-height: 65vh; }
+  .portfolio-spread, .invite-session, .profile-history, .invite-followup { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-spread { gap: 28px; }
+  .portfolio-spread figure img { max-height: 74vh; }
+  .entry { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .entry-meta { display: flex; grid-column: 1/-1; flex-wrap: wrap; gap: 4px 12px; }
+  .entry-group .entry-related { margin-left: 0; }
+  .archive-tools input { font-size: 1rem; }
+  .invite-session { gap: 8px; }
+  .about-layout { grid-template-columns: minmax(0, 1fr) 22%; gap: 16px; }
+}
+@media (max-width: 520px) {
+  .about-layout { display: flow-root; }
+  .about-portrait { float: right; width: 23%; margin: 0 0 8px 14px; }
+  .about-text p { clear: both; }
+  .observation-guides ul { grid-template-columns: minmax(0, 1fr); }
+  .archive-tools { align-items: end; }
+  .archive-tools input { min-width: 0; }
+}
