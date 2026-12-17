@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Derek Wen — AI filmmaker &amp; AINext co-founder</title>
+<meta name="description" content="Films, animation, games and interviews by Derek Wen, co-founder of AINext. Watch selected work and invite Derek to speak about generative video.">
+<link rel="canonical" href="https://derekwalldevin-wen.github.io/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://derekwalldevin-wen.github.io/">
+<link rel="alternate" hreflang="en" href="https://derekwalldevin-wen.github.io/en/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta property="og:title" content="Derek Wen — Films, animation &amp; games">
+<meta property="og:description" content="From the wings of a paper dove to a palace in the clouds. Selected works and conversations with the co-founder of AINext.">
+<meta property="og:image" content="https://derekwalldevin-wen.github.io/assets/atelier/share.jpg">
+<meta property="og:url" content="https://derekwalldevin-wen.github.io/en/">
+<meta name="theme-color" content="#0a0a09">
+<link rel="preload" href="../assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bodoni;src:url(../assets/fonts/bodoni-moda.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(../assets/fonts/bodoni-moda-italic.woff2);font-weight:400 900;font-style:italic;font-display:swap}
+:root{--ink:#0a0a09;--paper:#f6f2e9;--red:#ff553a;--rule:#8886;--space:clamp(21px,6vw,110px);--serif:Bodoni,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{background:var(--ink);color:var(--paper);font:clamp(16px,1.15vw,20px)/1.6 Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#bc331e;color:white}a{color:inherit;text-decoration:none}a:focus-visible,video:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+nav a:hover,.text:hover,.press a:hover,footer a:hover{color:var(--red)}img,video{display:block;width:100%}video{background:#10100f;object-fit:contain}h1,h2,h3{font:500 1em/1.08 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(40px,5.1vw,100px)}h3{font-size:clamp(28px,2.5vw,50px)}p{max-width:58ch;text-wrap:pretty}.wrap{width:min(100% - 2 * var(--space),1520px);margin-inline:auto}
+nav,.line,.links,.stats,footer .wrap{display:flex;align-items:center;gap:clamp(16px,3vw,55px)}nav,.line,footer .wrap{justify-content:space-between}.links{flex-wrap:wrap;row-gap:10px}nav,footer,.text,.button{font-size:.9rem}nav{min-height:82px;border-bottom:1px solid var(--rule)}nav a{padding:10px 0}nav img{width:67px}
+nav .lang{border:1px solid #fff5;padding:7px 14px}nav .lang:hover{border-color:currentColor}
+.intro{isolation:isolate;overflow:hidden;position:relative}.cover{display:flex;align-items:center;min-height:clamp(560px,75svh,910px);padding:64px 0}
+.bird{z-index:-1;position:absolute;left:37%;top:51%;transform:translateY(-50%);width:min(78vw,1440px);mask-image:linear-gradient(90deg,transparent,#000 15%),linear-gradient(transparent,#000 14% 88%,transparent);mask-composite:intersect}
+.kicker{font:600 .71rem/1.6 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--red)}
+.kicker:before{content:"";display:inline-block;vertical-align:middle;width:26px;height:1px;margin-right:13px;background:currentColor}
+h1{font-size:clamp(92px,10.6vw,202px);letter-spacing:-.075em;margin:.14em 0 .25em;line-height:.93}h1 em{padding-left:.25em}h1 img{display:inline-block;width:.26em;margin-left:.12em;vertical-align:top;margin-top:.17em}
+.cover p{max-width:min(36vw,430px);font-size:clamp(17px,1.4vw,24px);line-height:1.48}.cover .links,.talk .links{margin-top:32px}
+.text{display:inline-block;padding:8px 0 4px;border-bottom:1px solid currentColor;font-weight:500}.button{display:inline-flex;align-items:center;gap:22px;padding:14px 23px;background:var(--red);color:#0b0806;font-weight:700;transition:background .25s}.button:hover{background:var(--paper)}
+.line{border-top:1px solid var(--rule);padding:20px 0;color:#c9c5bc;font-size:.83rem}.line a:hover{color:white}
+section{padding:clamp(60px,7vw,118px) 0}.light{background:var(--paper);color:var(--ink);color-scheme:light;--red:#aa311f}
+.spread{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(35px,5vw,100px);align-items:center}
+.feature h2{font-size:clamp(39px,4.1vw,77px);margin:19px 0 25px}.feature video{aspect-ratio:16/9}
+.stats{margin:27px 0 18px;padding:20px 0;border-block:1px solid var(--rule)}.stats span{font-size:.84rem}.stats b{display:block;font:500 clamp(36px,3.7vw,68px)/1.1 var(--serif);color:var(--red);letter-spacing:-.05em}
+figcaption,.caption{font-size:.82rem;line-height:1.55;opacity:.8;margin-top:14px}.caption a,figcaption a{text-decoration:underline;text-underline-offset:3px}
+.works{border-top:1px solid var(--rule);margin-top:clamp(54px,7vw,130px);padding-top:36px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.5vw,48px);margin-top:36px}
+.cards img,.cards video{aspect-ratio:16/9;object-fit:cover}.cards article{min-width:0}.cards h3{margin:10px 0 16px}.cards p{font-size:.96em}.cards .kicker{margin-top:21px}.cards .text{margin-top:13px}
+.studio h2,.bio h2,.talk h2{margin:18px 0 24px}.studio video{margin-top:40px;aspect-ratio:12/5}.studio .spread,.bio .spread,.talk .spread{grid-template-columns:1fr 1.15fr}
+.bio{border-top:1px solid var(--rule)}.bio p+p{margin-top:1em}.bio .links{margin-top:18px}
+.press a{display:grid;grid-template-columns:1fr 2.5fr auto;gap:25px;align-items:baseline;padding:27px 0;border-top:1px solid var(--rule)}.press h2{margin-bottom:35px}
+.press strong{font:500 clamp(22px,2vw,39px)/1.35 var(--serif);letter-spacing:-.025em}.press span{font-size:.81rem}
+.talk h3{font-size:clamp(23px,2vw,37px);margin-bottom:12px}.talk p+h3{margin-top:35px}.email{display:inline-block;color:var(--red);font-size:clamp(19px,2.1vw,42px);border-bottom:1px solid currentColor}
+footer .wrap{border-top:1px solid var(--rule);padding:32px 0 50px;flex-wrap:wrap}
+@media(min-width:981px) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.bird{animation:drift 11s ease-in-out infinite alternate}@keyframes drift{to{transform:translateY(-51.2%) rotate(1.35deg)}}}
+@media(max-width:980px){.spread,.studio .spread,.bio .spread,.talk .spread{grid-template-columns:1fr;gap:24px}.feature figure{order:2}.feature p,.talk p,.studio p,.bio p{max-width:none}.cards{grid-template-columns:1fr 1fr}.cards article:first-child{grid-column:1/-1}.cards article:first-child p{max-width:none}.cover p{max-width:40vw}.bird{left:38%;width:89vw}}
+@media(max-width:720px){nav{flex-wrap:wrap;gap:0;min-height:0;padding-top:6px}nav .links{width:100%;order:3;justify-content:space-between;gap:8px;font-size:.82rem}nav img{width:54px}nav .lang{font-size:.8rem;padding:5px 12px}.cover{display:block;padding:36px 0 32px;min-height:0}.cover p{max-width:30ch}.cover .links{margin-top:24px}.cover h1{margin:17px 0 0;font-size:clamp(54px,15.7vw,105px);line-height:1.1;white-space:nowrap}.cover h1 br{display:none}.cover h1 em{padding-left:.21em}.cover h1 img{margin-left:.17em}
+.bird{position:relative;inset:auto;transform:none;width:117%;margin:-2% 0 -4% -7%}.line{gap:12px;font-size:.73rem}.line span{display:none}.cards{grid-template-columns:1fr;gap:44px}.press a{grid-template-columns:1fr auto;gap:10px}.press a span:first-child{grid-column:1/-1}.studio video{margin-top:20px}.button{gap:12px;padding:12px 17px}.kicker{letter-spacing:.12em}.links{gap:16px}footer .wrap{gap:25px}.stats{gap:45px}}
+</style>
+</head>
+<body id="top">
+<header class="wrap"><nav aria-label="Main navigation">
+  <a href="#top" aria-label="Derek Wen home"><img src="../assets/mark.svg" alt="Derek Wen"></a>
+  <div class="links"><a href="#work">Work</a><a href="#atelier">Studio</a><a href="#about">About</a><a href="#journal">Press</a><a href="#contact">Contact</a></div>
+  <a class="lang" lang="zh-CN" hreflang="zh-CN" href="../">中文</a>
+</nav></header>
+<main>
+<div class="intro"><div class="wrap cover"><div>
+  <div class="kicker">AI filmmaker &amp; co-founder of AINext</div>
+  <h1>Derek<br> <em>Wen</em><img src="../assets/wen-seal.svg" alt=""></h1>
+  <img class="bird" src="../assets/art/flight.webp" fetchpriority="high" alt="A white paper dove trailing vermilion ribbons and fragments of ink.">
+  <p>I make films, animations and games. I also write about what happens when new AI tools meet the demands of a real production.</p>
+  <div class="links"><a class="button" href="#work">Watch my work <span>↓</span></a><a class="text" href="#contact">Interviews &amp; talks ↗</a></div>
+</div></div></div>
+<div class="line wrap"><span>From the studio</span><a href="https://github.com/derekwalldevin-wen?tab=repositories">GitHub ↗</a><a href="https://derekwalldevin-wen.github.io/derek-prompts/">Daily prompts ↗</a><a href="../#journal/dispatches/news">AI news (中文) ↗</a></div>
+
+<!-- Featured film. Keep the figures and the AINext source together. -->
+<section class="light" id="work"><div class="wrap">
+  <div class="feature spread">
+    <figure><video controls playsinline preload="none" poster="../assets/film/heaven.webp" src="../assets/film/heaven.mp4" aria-label="A space station becomes a celestial palace"></video>
+      <figcaption>13-second excerpt · <span lang="zh-CN">《国之重器邂逅中国神话》</span><br>2025 Golden Digital Film Honor for technological innovation · <a href="https://www.sohu.com/a/910867782_161795">Team interview (中文) ↗</a></figcaption>
+    </figure>
+    <div><div class="kicker">People’s Daily × AINext</div>
+      <h2>When technology meets <em>Chinese myth</em></h2>
+      <p>A space station unfolds its solar panels. As the camera moves in, the panels become the sweeping eaves of a palace in the clouds. I was part of the AINext creative team behind this short film.</p>
+      <div class="stats"><span><b>100M+</b>views</span><span><b>1M</b>likes</span></div>
+      <p class="caption">Across platforms, as reported by <a href="https://aixingeti.cn/">AINext ↗</a></p>
+    </div>
+  </div>
+  <!-- Each article is a self-contained work. -->
+  <div class="works"><h2>Selected <em>work</em></h2>
+    <div class="cards">
+      <article><a href="https://www.youtube.com/watch?v=DH3cHPKyPOU"><img loading="lazy" src="../assets/works/huamanzhu.webp" alt="A white bird above two figures on the poster for Hua Man Zhu"></a>
+        <div class="kicker">Film · AI artist</div><h3>Hua Man Zhu</h3>
+        <p>In director Li Shaohong’s short, I turned a kite into a white dove in mid-flight. A digital copy of the film is in the permanent collection of the China National Film Museum.</p>
+        <a class="text" href="https://www.youtube.com/watch?v=DH3cHPKyPOU">Watch the film ↗</a>
+      </article>
+      <article><video src="../assets/film/pilot.mp4" controls playsinline preload="none" poster="../assets/film/pilot.webp" aria-label="An excerpt from the animated short featuring De Xiaowen"></video>
+        <div class="kicker">Animation · Character creator</div><h3>De Xiaowen</h3>
+        <p>I gave my curiosity to a small explorer in a white flight suit. Our team’s animated adventure featuring De Xiaowen won second prize in the 2026 AI Creativity Challenge.</p>
+        <a class="text" href="https://www.sina.cn/news/detail/5287905946764398.html">Production notes (中文) ↗</a>
+      </article>
+      <article><a href="https://derekwalldevin-wen.github.io/wenjian-play/"><img loading="lazy" src="../assets/film/wenjian.webp" alt="An ink landscape reflected in a rain-soaked arena"></a>
+        <div class="kicker">Game · Design &amp; code</div><h3>Wen Jian</h3>
+        <p>I used AI-assisted coding to build a martial arts game in the browser. The ink-wash landscape of the opening scene gives way to a rain-soaked arena the player can explore.</p>
+        <a class="text" href="https://derekwalldevin-wen.github.io/wenjian-play/">Play in your browser (中文) ↗</a>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section id="atelier"><div class="wrap studio">
+  <div class="spread"><div><div class="kicker">Studio experiment · 16 seconds</div><h2>Paper <em>Wings</em></h2></div>
+    <div><p>The dove in <em>Hua Man Zhu</em> stayed with me. For this site, I made a new bird from folded paper, modeled it in 3D and animated it in Blender. The camera starts close enough to see the creases in a single feather.</p>
+    <a class="text" href="../#atelier">Rotate the 3D sculpture (中文) ↗</a></div>
+  </div>
+  <video controls playsinline preload="none" src="../assets/film/paper-wings.mp4" poster="../assets/atelier/cover.webp" aria-label="Paper Wings, a paper dove in flight over ink mountains, with instrumental music"></video>
+  <p class="caption">Artwork · GPT Image &nbsp; / &nbsp; Modeling · Aholo Lux3D &nbsp; / &nbsp; Animation · Blender &nbsp; / &nbsp; Music · ACE Music</p>
+</div></section>
+<section id="about" class="bio"><div class="wrap spread">
+  <div><div class="kicker">About Derek Wen</div><h2>From interiors<br> to <em>moving images</em></h2></div>
+  <div><p>I worked in interior design before I started writing a daily series on AI image prompts. Questions from readers became experiments. Those experiments grew into films, games and books on visual storytelling.</p>
+  <p>I co-founded AINext and write about generative tools on Weibo and Zhihu. I was part of the first group of AI executive directors in Kling’s director collaboration program. Our team’s public service film won gold at the 2024 Shanghai International Public Service Advertising Competition.</p>
+  <div class="links"><a class="text" href="https://derekwalldevin-wen.github.io/derek-wen/">Full English profile ↗</a><a class="text" href="../assets/Derek-Wen-AI-Profile.pdf">One-page bio (中文) ↓</a></div></div>
+</div></section>
+<section class="light" id="journal"><div class="wrap press">
+  <h2>In <em>conversation</em></h2>
+  <a href="https://www.jiemian.com/article/15129323.html"><span>Jiemian News · 2026</span><strong>What can AI artists bring to a room full of writers and directors?</strong><span>中文 ↗</span></a>
+  <a href="https://kandian.sina.cn/article_1496814565_593793e5020029dx6.html"><span>Cover News · 2026</span><strong>A bridge, a cup of tea and a 30-second film about Xianyang</strong><span>中文 ↗</span></a>
+  <a href="https://www.qbitai.com/2024/12/231916.html"><span>QbitAI · 2024</span><strong>How a kite became a dove in Li Shaohong’s film</strong><span>中文 ↗</span></a>
+</div></section>
+<section id="contact" class="talk"><div class="wrap spread">
+  <div><div class="kicker">Interviews &amp; speaking</div><h2>Invite <em>Derek</em></h2><a class="email" href="mailto:derekdevin@foxmail.com">derekdevin@foxmail.com ↗</a></div>
+  <div><h3>For research teams and investors</h3><p>Which advances in image and video generation change the cost of production? I compare tools on the same brief, including revisions, usable footage and time spent fixing the result.</p>
+  <h3>For editors and creators</h3><p>Bring a story idea. I’ll show how I break it into shots, choose a visual language and combine generated footage with animation made in code.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="#top">Derek Wen ↑</a><div class="links"><a href="https://weibo.com/u/7905315703">Weibo</a><a href="https://www.zhihu.com/people/devin-gau">Zhihu</a><a href="https://xhslink.com/m/3gDccoTTzAz">RedNote</a><a href="https://v.kuaishou.com/J1pTu4l1">Kuaishou</a><a href="https://x.com/derek_wall90176">X</a><a lang="zh-CN" href="../">中文</a></div></div></footer>
+<script>
+const films=document.querySelectorAll('video');
+function matchLanguage(){
+  const part=({work:'works',atelier:'atelier',about:'about',journal:'journal/interviews',contact:'about/invite'})[location.hash.slice(1)]||'home';
+  document.querySelectorAll('a[lang="zh-CN"]').forEach(link=>link.href=(location.protocol==='file:'?'../index.html':'../')+'#'+part);
+}
+matchLanguage();
+window.addEventListener('hashchange',matchLanguage);
+for(const film of films) film.addEventListener('play',()=>{for(const other of films)if(other!==film)other.pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)for(const film of films)film.pause()});
+</script>
+</body>
+</html>

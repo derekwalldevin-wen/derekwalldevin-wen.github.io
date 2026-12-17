@@ -61,6 +61,10 @@ main:focus { outline: none; }
   width: fit-content;
 }
 .brand img { height: auto; }
+.brand-pair { display:flex; align-items:center; gap:clamp(8px,1.45vw,24px) }
+.lang-switch { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; font:600 13px Arial,sans-serif; letter-spacing:.1em }
+.lang-switch::before { content:''; width:1px; height:15px; background:currentColor; opacity:.35; margin-right:14px }
+.lang-switch:hover,.lang-switch:focus-visible { color:var(--accent) }
 nav { display: flex; align-items: center; gap: clamp(28px,3.2vw,64px); }
 nav a { font-size: .92rem; color: #c7c6c3; position: relative; letter-spacing: .035em; }
 nav a[aria-current], nav a:hover { color: #fff; }

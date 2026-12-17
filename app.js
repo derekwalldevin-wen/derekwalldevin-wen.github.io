@@ -317,6 +317,8 @@
     else if (key !== 'home') archiveIndex(key);
     window.DerekAtelier?.enterPage(key, page, fragment);
     const activeNav = isInvitation ? 'invite' : key === 'press' ? 'about' : requested === 'atelier' ? 'atelier' : key;
+    const englishSection = ({works:'work',atelier:'atelier',journal:'journal',about:'about',invite:'contact'})[activeNav];
+    document.querySelector('.lang-switch').href = (location.protocol === 'file:' ? 'en/index.html' : 'en/') + (englishSection ? '#' + englishSection : '');
     document.querySelectorAll('[data-nav]').forEach(link => {
       if (link.dataset.nav === activeNav) link.setAttribute('aria-current', key === 'press' ? 'location' : 'page');
       else link.removeAttribute('aria-current');
