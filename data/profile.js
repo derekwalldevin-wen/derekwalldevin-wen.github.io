@@ -25,8 +25,8 @@ window.DEREK_PROFILE = {
         note: '一张商品主图，光从哪里来？封面标题放在哪里？我把这些日常设计里的选择写进书里，示范怎样把一句模糊的需求变成具体的画面。'
       }
     ],
-    screening: ['heaven', 'river', 'changan', 'pilot'],
-    interviews: ['jiemian-ai-creators', 'qbit-kite-shot', 'cover-seedance']
+    screening: ['heaven', 'future', 'panda', 'pilot'],
+    interviews: ['jiemian-ai-creators', 'heaven-press', 'qbit-kite-shot', 'insight-story']
   },
   role: 'AINext 联合创始人 · AI 视觉创作者',
   credentials: '微博 2026 年度最具成长力科技大 V，2025 知乎新知答主、年度圈子主理人。',

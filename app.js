@@ -157,16 +157,18 @@
 
   function archiveIndex(key) {
     const entries = entriesFor(key);
+    const readingIndex = key === 'journal' ? [window.ZH_SELECTION,window.X_SELECTION].flatMap((list,i)=>
+      list.map(e=>({title:e.title,source:i?'X · 创作手记':'知乎 · 创作方法',summary:e.why,date:e.date,url:e.url}))) : [];
     const isJournal = key === 'journal';
     const homeLink = isJournal ? '' : '<a class="text-link editorial-back" href="#about">← 返回关于我</a>';
-    const introduction = isJournal ? guideLinks() + '<div class="dispatch-slot" data-dispatch="journal"></div><h2 class="archive-heading">精选访谈与创作手记</h2>' : interviewGuideLink;
+    const introduction = isJournal ? '<a class="text-link" href="#journal/reading">知乎与 X · 每日一词和创作方法 ↗</a>' + guideLinks() + '<div class="dispatch-slot" data-dispatch="journal"></div><h2 class="archive-heading">精选访谈与创作手记</h2>' : interviewGuideLink;
     page.innerHTML = homeLink + sectionHead(key) + introduction +
       '<div class="archive-tools"><label>检索本栏 <input type="search" placeholder="标题、平台或关键词"></label><span class="result-count" aria-live="polite"></span></div><div class="entry-list"></div>';
     const input = page.querySelector('input');
     input.value = recall('query.' + key) || '';
     const render = () => {
       const query = input.value.trim().toLocaleLowerCase();
-      const matches = entries.filter(item => [item.title, item.originalTitle, item.source, item.summary, item.date].join(' ').toLocaleLowerCase().includes(query));
+      const matches = (query ? entries.concat(readingIndex) : entries).filter(item => [item.title, item.originalTitle, item.source, item.summary, item.date].join(' ').toLocaleLowerCase().includes(query));
       page.querySelector('.result-count').textContent = matches.length + ' 条记录';
       page.querySelector('.entry-list').innerHTML = matches.length ? matches.map(entryRow).join('') : '<p>没有找到符合这个关键词的记录。</p>';
     };
@@ -274,6 +276,7 @@
       '<div class="ip-story"><p class="ip-label"><i></i>个人 IP</p><h2 id="ip-title">' + escapeHTML(character.name) + '</h2>' +
       '<p>' + escapeHTML(character.introduction) + '</p><p>' + escapeHTML(character.story) + '</p>' +
       (short ? '<a class="text-link" href="#works/' + encodeURIComponent(workKey(short)) + '">观看动画片段 ' + arrow + '</a>' : '') +
+      '<p><a class="text-link" '+external+' href="https://www.zhihu.com/answer/2084719919720093340">知乎手记 · 把个人 IP 做进游戏 ↗</a></p>' +
       '</div><div class="about-portrait"></div></section>';
     window.DerekGuest?.mountWhenVisible(page.querySelector('#personal-ip .about-portrait'));
   }
@@ -312,6 +315,7 @@
     else if (key === 'works') workIndex(listReturn);
     else if (isInvitation) invitationPage();
     else if (key === 'about') about();
+    else if (key === 'journal' && id === 'reading') dispatchTitle = window.SelectionDesk.read(page,category);
     else if (key === 'journal' && id === 'dispatches') dispatchTitle = dispatchIndex(category);
     else if (guide) journalGuide(guide);
     else if (key !== 'home') archiveIndex(key);
@@ -337,7 +341,7 @@
       if (hadRoute) (card || main).focus({preventScroll:true});
       window.scrollTo(0, listReturn.scrollY || 0);
       saveListEntry(listReturn);
-    } else if (fragment === 'selected' || fragment === 'screening' || fragment === 'atelier') {
+    } else if (fragment === 'playroom' || fragment === 'readings' || fragment === 'selected' || fragment === 'screening' || fragment === 'atelier') {
       const anchor = document.getElementById(fragment);
       anchor.focus({preventScroll:true});
       anchor.scrollIntoView({behavior: 'instant'});
@@ -353,13 +357,14 @@
         '</p><h2>' + title + '</h2></div><a class="text-link" href="#' + hash + '">' + label + ' ' + arrow + '</a></div>';
     }
     const voices = profile.homepage.interviews.map(id => archive.find(item => item.id === id && !item.hidden)).filter(Boolean);
-    document.getElementById('voices').innerHTML = heading('In Conversation', '观点与访谈', 'journal', '更多观点') +
+    document.getElementById('voices').innerHTML = heading('In Conversation', '媒体访谈', 'journal/interviews', '更多访谈') +
       voices.map((item, index) => '<a class="voice" ' + external + ' href="' + escapeHTML(item.url) +
         '"><i aria-hidden="true">0' + (index+1) + '</i><small>' + escapeHTML(item.source.split(' · ')[0]) +
         '<time>' + escapeHTML(item.date.replaceAll('-', ' . ')) + '</time></small><h3>' +
         escapeHTML(item.title) + '</h3>' + arrow + '</a>').join('');
     document.getElementById('voices').insertAdjacentHTML('beforeend',
       '<div class="test-link"><span>AI 工具实测</span><a class="text-link" href="#journal/visual-ai">从第一稿到交付，哪些时间真的省下来了？ ' + arrow + '</a></div>');
+    window.SelectionDesk.home(heading);
     window.DerekStudio?.screening(document.getElementById('screening'));
     document.getElementById('footer-social').innerHTML = socialLinks;
   }

@@ -11,6 +11,7 @@ window.DEREK_WORKS = [
       {label: "馆藏", value: "中国电影博物馆永久收藏作品数字拷贝"}
     ],
     references: [
+      {label: "知乎 · 我的主创复盘", url: "https://www.zhihu.com/answer/49604872097"},
       {label: "量子位 · 德里克文谈风筝变白鸽", url: "https://www.qbitai.com/2024/12/231916.html"},
       {label: "首映及拷贝移交报道", url: "https://www.cnsa.cn/art/2024/12/9/art_1955_46160.html"}
     ],
@@ -103,7 +104,7 @@ window.DEREK_WORKS = [
     medium: "创意短片",
     credit: "AINext 团队主创 · 德里克文为主创成员",
     summary: "人民日报 × AINext · 全网播放破亿，获 2025 电影金数字荣誉。",
-    body: "我参与了人民日报与 AINext 合作的这部 AI 短片。空间站的太阳翼向两侧展开，下一秒，同样的位置长出了层叠的飞檐。把空间站与神话中的天宫连在一起的，是两者相似的轮廓。",
+    body: "我参与了人民日报与 AINext 合作的这部 AI 短片。我们用速度、深度、高度和跨度，把地表、海洋、天空与太空串成一段神话之旅。空间站的太阳翼向两侧展开，下一秒，同样的位置长出了层叠的飞檐。",
     image: "assets/film/heaven.webp",
     alt: "云海中展开的天宫，楼阁和殿宇沿中轴线向远处延伸",
     clip: "heaven",
@@ -118,6 +119,53 @@ window.DEREK_WORKS = [
     linkLabel: "南方都市报 · 读主创采访",
     references: [{label:"AINext · 传播数据",url:"https://aixingeti.cn/"}],
     source: "AINext 团队作品节选、南方都市报"
+  },
+  {
+    id: "panda",
+    title: "熊猫奥运奇幻之旅",
+    category: "AI 影像",
+    medium: "奥运创意短片",
+    credit: "联合创作 · 德里克文、温维斯 Wenvis",
+    summary: "巴黎奥运会开幕之际，人民日报新媒体推出这部梦游赛场的 AI 短片。获首届可灵 AI × 快影创作大赛「灵感无限」赛道一等奖。",
+    body: "一只看着比赛睡着的熊猫，梦见自己成了运动员。乒乓球落下，羽毛球拍扬起，赛场又从体育馆搬到宫墙与竹林之间。这段梦给了我们一个机会，让同一个角色在不同运动和场景里保持鲜明的个性。",
+    image: "assets/film/panda.webp",
+    alt: "熊猫手持红色球拍，站在乒乓球桌旁",
+    clip: "panda",
+    duration: "00:14",
+    caption: "从乒乓球台到竹林射箭 · 作品节选，14 秒",
+    facts: [
+      {label: "首发", value: "人民日报客户端 · 2024 年 7 月 26 日"},
+      {label: "获奖", value: "首届可灵 AI × 快影创作大赛「灵感无限」赛道一等奖"}
+    ],
+    videoUrl: "https://www.peopleapp.com/column/30046017020-500005619498",
+    videoLabel: "人民日报 · 观看全片",
+    url: "https://m.jrj.com.cn/madapter/finance/2024/08/18131842460831.shtml",
+    linkLabel: "获奖与创作署名",
+    source: "人民日报客户端、金融界、德里克文作品节选"
+  },
+  {
+    id: "future",
+    title: "怎样的未来",
+    category: "AI 影像",
+    medium: "公益音乐短片",
+    credit: "AINext 团队作品",
+    summary: "28 位孩子画出心中的未来，AINext 团队让画作在音乐中动起来。获 2024 上海国际公益广告大赛金奖。",
+    body: "一个孩子给地球添了一圈彩色花瓣。我们在动画里保留了那张笑脸，让花瓣从云间展开。全片从世界各地 28 位孩子的画作出发，把他们想象的未来写进歌里、画进镜头里。",
+    image: "assets/film/future.webp",
+    alt: "一颗微笑的地球在蓝天中绽放出彩色花瓣",
+    clip: "future",
+    duration: "00:05",
+    caption: "一朵地球花 · 从儿童画到动画，约 5 秒无声节选",
+    facts: [
+      {label: "获奖", value: "2024 上海国际公益广告大赛金奖"},
+      {label: "传播", value: "据《文汇报》2024 年 12 月 21 日报道，抖音播放量超千万"}
+    ],
+    videoUrl: "https://www.xinpianchang.com/a13438174",
+    videoLabel: "新片场 · 作品页",
+    url: "https://dzb.whb.cn/imgPath/2024-12-21/51221.pdf#page=1",
+    linkLabel: "文汇报 · 获奖报道",
+    references: [{label:"文明上海 · 创作背景",url:"https://www.shwm.gov.cn/TrueCMS/shwmw/gyzx/content/cd54265d-b35e-4554-8556-e50101e66a74.html?licurr=6&page=gyxc"}],
+    source: "文汇报、文明上海、AINext 团队作品节选"
   },
   {
     title: "华夏博物志",
@@ -185,21 +233,18 @@ window.DEREK_WORKS = [
   },
   {
     id: "river",
-    title: "梦回汴京",
+    title: "一卷汴京",
     category: "交互作品",
-    medium: "Vibe Coding · 三维场景",
-    credit: "交互创作 德里克文",
-    summary: "把《清明上河图》里的虹桥搭起来，先从街市上空俯瞰，再贴着水面，从桥下穿过去。",
-    body: "俯瞰一幅画，桥头的摊棚只占很小一块。镜头降到和行人一样高，摊棚摆在哪里、石路有多宽、迎面过来的人往哪里走，都成了绕不开的问题。这个片段保留了切换视角的过程，可以看见同一段河道在不同高度上的变化。",
-    clip: "river",
-    duration: "00:20",
-    image: "assets/film/river.webp",
-    alt: "《梦回汴京》三维场景实录，河上的拱桥及两岸的屋宇和行人",
-    caption: "虹桥与汴河 · 项目实录，约 20 秒",
-    url: "https://www.bilibili.com/video/BV1VCsh6rEJ2/",
-    linkLabel: "观看完整演示",
-    references: [{label: "X · 项目手记", url: "https://x.com/derek_wall90176/status/2123351142289768548"}],
-    source: "德里克文《梦回汴京》项目演示"
+    medium: "汴河微澜 · 交互长卷",
+    credit: "创作者 德里克文",
+    summary: "从展厅走进《清明上河图》，跟着船工落桅过桥，再到双伞市口，亲手点一盏茶。",
+    body: "看《清明上河图》时，我总想知道，站在虹桥上的人，眼前是怎样的汴河？我把这幅画做成了一卷可以走进去的长卷。在展厅里循着讲解看画，轻点印章，看墨线染上青绿，再点一次便置身画中。你可以跟着桥上的行人穿过市集，也可以停在水边，用指尖划开一圈涟漪。沿途有十七则故事可供旁读，每则都能查阅出处。",
+    clip: "bianjing-scroll",
+    duration: "01:36",
+    image: "assets/film/bianjing-scroll.webp",
+    alt: "《一卷汴京》虹桥实机画面",
+    caption: "《一卷汴京·汴河微澜》实机宣传片 · 96 秒 · 普通话旁白与中文字幕",
+    source: "德里克文《一卷汴京》展映版"
   },
   {
     id: "changan",
@@ -269,6 +314,7 @@ window.DEREK_WORKS = [
     videoLabel: "打开剪纸工坊",
     url: "https://github.com/derekwalldevin-wen/paperland",
     linkLabel: "查看项目源码",
+    references: [{label:"知乎 · 开源创作手记",url:"https://www.zhihu.com/answer/2091458368124855399"}],
     source: "德里克文开发，内置风景原照由 Tom Allport 拍摄"
   },
   {

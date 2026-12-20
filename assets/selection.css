@@ -1,0 +1,27 @@
+#playroom,#readings{scroll-margin-top:var(--header)}
+.desk-games,.desk-layout{display:grid;gap:clamp(20px,3vw,60px);grid-template-columns:1.25fr 1fr 1fr}
+.desk-games article{display:flex;flex-direction:column;align-items:flex-start}
+.desk-games article>a:first-child{width:100%}
+.desk-games img,.desk-print img{display:block;width:100%;height:clamp(190px,19vw,410px);object-fit:cover}
+.desk-games h3,.desk-row h3{font:650 clamp(21px,1.8vw,38px)/1.45 var(--serif);margin:0}
+.desk-games h3{margin-top:20px}
+.desk-games p,.desk-row p{color:var(--muted);font-size:clamp(15px,1.04vw,20px);line-height:1.8;margin:8px 0 14px}
+.desk-games .text-link{margin-top:auto}
+.desk-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);align-items:start;gap:6vw}
+.desk-print{position:sticky;top:calc(var(--header) + 24px)}
+.desk-print img{height:auto;aspect-ratio:3/4}
+.desk-print span{display:block;padding:14px 0;font-size:.9rem}
+.desk-row{display:grid;grid-template-columns:1fr auto;gap:10px 28px;padding:clamp(18px,2vw,36px) 0;border-top:1px solid var(--line)}
+.desk-row>small{grid-column:1/-1}
+.desk-row small,.desk-row>span,.desk-nav [aria-current],.desk-nav a:hover,.desk-row:hover h3,.desk-games a:hover h3,.desk-print:hover{color:var(--accent)}
+.desk-row p{margin-bottom:0}.desk-row>span{font-size:23px}
+.desk-nav{display:flex;gap:12px 28px;flex-wrap:wrap;padding-bottom:16px}
+.desk-nav a{display:flex;align-items:center;min-height:44px}
+@media(max-width:760px){.desk-games,.desk-layout{grid-template-columns:1fr}.desk-print{position:static;display:flex;align-items:center;gap:18px}.desk-print img{width:26%}.desk-games img{height:52vw}.desk-games h3{margin-top:10px}.desk-games p{margin-bottom:0}.desk-row{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.desk-row h3,.desk-games h3{transition:color .25s}}
+.desk-row>div{grid-column:1/-1}
+.desk-source,.desk-row div small{display:inline-block;margin-top:12px;font-size:.86rem;line-height:1.6}
+.desk-source{padding-block:7px;border-bottom:1px solid var(--line)}
+.desk-source:hover{color:var(--accent)}
+.desk-collection{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+.desk-collection .text-link{white-space:normal;line-height:1.65}

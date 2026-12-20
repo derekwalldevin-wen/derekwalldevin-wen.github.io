@@ -58,7 +58,7 @@
     const buttons=list.map((item,i)=>{
       const btn=el('button','reel-title');btn.type='button';
       btn.append(el('i','',two(i+1)));
-      const label=el('span','reel-name');label.append(el('small','',item.medium),el('strong','',item.shortTitle||item.title));
+      const label=el('span','reel-name');label.append(el('small','',({heaven:'电影金数字荣誉',pilot:'未来已来 · AI 创意大比拼二等奖',future:'上海国际公益广告大赛金奖',panda:'AI 视频创作大赛 · 专家评审一等奖'})[item.id]||item.medium),el('strong','',item.shortTitle||item.title));
       btn.append(label,el('time','',item.duration));
       btn.addEventListener('click',()=>{if(btn.getAttribute('aria-pressed')!=='true')select(i);});
       index.append(btn);return btn;
@@ -72,6 +72,10 @@
       caption.replaceChildren(el('span','',item.id==='heaven'?'人民日报 × AINext · 全网播放破亿 · 片段 13 秒':item.caption),href(workHref(item),'作品详情'));
     }
     select(0);
+    const collection=el('div','desk-collection');
+    collection.append(href('#works/'+encodeURIComponent('花满渚'),'《花满渚》 · 中国电影博物馆永久收藏数字拷贝'),href('#about/ip','德小文 · 互动角色'));
+    collection.append(href('#playroom','一卷汴京与游戏试玩'));
+    section.append(collection);
   }
   function mountPlates(figure,work){
     const display=el('div','plate-display');

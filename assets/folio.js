@@ -212,7 +212,7 @@
   addEventListener('pageshow',scheduleLayout);
   addEventListener('hashchange',()=>{
     layout();
-    if (location.hash==='#screening' || location.hash==='#atelier') {
+    if (['#screening','#atelier','#playroom','#readings'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
       paint();
     } else if (location.hash==='#selected') {
@@ -227,5 +227,5 @@
   sizeWatcher.observe(story);
   layout();
   if (location.hash==='#selected') marker.scrollIntoView({behavior:'instant'});
-  if (location.hash==='#screening' || location.hash==='#atelier') document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
+  if (['#screening','#atelier','#playroom','#readings'].includes(location.hash)) document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
 })();

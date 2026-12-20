@@ -206,7 +206,9 @@ window.DEREK_ARCHIVE = [
   },
   {
     type: "press",
-    title: "《国之重器邂逅中国神话》获电影金数字荣誉",
+    id: "heaven-press",
+    title: "《国之重器》如何把中国神话拍成 AI 短片？",
+    originalTitle: "《国之重器邂逅中国神话》获电影金数字荣誉",
     source: "南方都市报 · 搜狐刊载",
     date: "2025-07-05",
     url: "https://www.sohu.com/a/910867782_161795",
@@ -391,7 +393,7 @@ window.DEREK_GUIDES = [
     title: "采访与代表回答",
     audience: "媒体采访",
     intro: "从《花满渚》的一次镜头实验，到专业导演进入 AI 创作现场，五次媒体采访和一篇知乎回答，记录了我在不同阶段的判断。",
-    entries: ["jiemian-ai-creators", "qbit-kite-shot", "cover-seedance", "early-models", "insight-story", "zhihu-author-choices"]
+    entries: ["jiemian-ai-creators", "qbit-kite-shot", "heaven-press", "cover-seedance", "insight-story", "zhihu-author-choices"]
   },
   {
     id: "visual-ai",

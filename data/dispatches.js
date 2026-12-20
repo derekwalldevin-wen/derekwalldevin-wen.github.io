@@ -13,7 +13,7 @@ window.DEREK_DISPATCHES = [
   },
   {
     id:'word', label:'每日一词', tag:'Visual Prompts',
-    home:'#works/paper-and-ink', more:'翻看三张海报和提示词',
+    home:'#journal/reading/x', more:'阅读每日一词与创作手记',
     items:[
       {title:'正负形 · 留白成鸽', detail:'不画白鸽，画四周的叶子。叶片之间的空白，刚好拼成一对翅膀。',url:'https://derekwalldevin-wen.github.io/derek-prompts/#2105877803082317921'},
       {title:'碎石成景', detail:'保留一张生活照的构图，把人物和背景重新铺成一块块手切彩石。',url:'https://weibo.com/2/detail/5372745529427844'},
