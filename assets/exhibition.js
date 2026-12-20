@@ -157,14 +157,14 @@
       // Correct projection so the front view and the art share the same outline.
       p.xy -= (p.xy + box.xy) * (p.z/distanceZ);
       vec2 angle = rotationXY * reveal;
-      angle.x += burst * (2.6 + .9*k);
-      angle.y += burst * (.2 - .7*s);
-      float wind = (s-.5)*4.8 + clockS*.4;
-      p = turn(p, angle);
-      p.xy = rot(burst*(r-.52)*3.8)*p.xy;
-      p += box.w * vec3((s-.46)*.57, (k-.5)*.69, (r-.4)*.59) * burst;
+      float band=floor(s*7.);
+      float phase=6.283185*(r+.72*t)+band*.71;
+      float radius=(.18+.19*k+.025*sin(phase*3.+band))*min(box.z,box.w);
+      vec2 tilt=vec2(band*.44-1.2,.48+.68*sin(band*2.1));
+      vec3 core=turn(vec3(cos(phase)*radius,sin(phase)*radius,(s-.5)*radius*.36),tilt);
+      p=turn(mix(p,core,smoothstep(.04,.98,burst)),angle);
       p += box.w * vec3(.19*r, (k-.42)*.26, .28*s) * loose * loose;
-      p.y += box.w * .008*sin(clockS*1.3 + wind + 11.*unitP.x);
+      p.y += box.w * .008*sin(clockS*1.7 + (s-.5)*4.8 + 11.*unitP.x);
       p.xy += box.xy;
       vec2 delta = p.xy - cursor * (1. - p.z/distanceZ);
       float nearby = exp(-dot(delta,delta) / (box.w * box.w * .013));
@@ -174,7 +174,10 @@
       size *= (1.04+.18*s) * (1.-burst*.35) * (.48+.52*reveal);
       vec2 spin = vec2(.28+.22*r,-.32+.25*s) + angle + (burst+loose+nearby)*scatterSeed.xz*5.;
       vec3 norm = turn(normal, spin);
-      vec3 point = p + turn(position*size, spin);
+      vec3 dir=turn(turn(vec3(-sin(phase),cos(phase),0.),tilt),angle);
+      vec3 brush=turn(position*size,spin);
+      brush += dir*dot(brush,dir)*burst*burst*(1.+8.*pow(k,3.));
+      vec3 point=p+brush;
       vec3 base = mix(startC,endC,t);
       vec3 light = normalize(vec3(-.52,.78,.64));
       float rim = pow(max(0., dot(norm,normalize(vec3(.32,.84,.56)))),5.);
@@ -220,6 +223,38 @@
   `;
   const fragment = `varying vec4 pigment; void main(){gl_FragColor = pigment;}`;
 
+  // Curved strips of pigment, with a separate dry edge for each filament.
+  const wash = common + `
+    varying vec3 fibre;
+    void main(){
+      float x=uv.x, y=position.y, r=scatterSeed.x, s=scatterSeed.y, k=scatterSeed.z;
+      float pulse=sin(3.14159265*morph);
+      vec4 box=mix(sourceBox,targetBox,smoothstep(0.,1.,morph));
+      float band=floor(s*7.);
+      float a=6.283185*(r+.72*morph)+band*.71+(x-.5)*(.8+2.*k)*pulse;
+      float size=min(box.z,box.w);
+      float taper=pow(max(0.,sin(x*3.14159)),.62);
+      float rad=.21+.18*k+.025*sin(a*3.+band)+y*taper*(.009+.069*r*r)*pulse;
+      vec3 q=vec3(cos(a)*rad,sin(a)*rad,(s-.5)*rad*.36+.018*sin(a*4.+k));
+      q=turn(q,vec2(band*.44-1.2,.48+.68*sin(band*2.1)));
+      q=turn(q,rotationXY)*size;
+      q.xy+=box.xy;
+      fibre=vec3(x,y+.5,k);
+      vec3 colour=s<.19?vec3(1.,.19,.085):s<.38?vec3(.29,.26,.23):vec3(1.,.945,.83);
+      pigment=vec4(colour*(.72+.25*cos(a)+.18*r),smoothstep(.35,.95,pulse)*taper);
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);
+    }`;
+  const dryInk=`varying vec3 fibre;varying vec4 pigment;
+    void main(){
+      float u=fibre.x,v=fibre.y,k=fibre.z;
+      float row=floor(v*69.+2.*sin(7.*u+k*31.));
+      float hair=fract(sin(row*23.4+k*288.)*4592.3);
+      float edge=sin(v*3.14159);
+      float opacity=clamp(edge*1.45+hair-.62,0.,1.)*pigment.a;
+      if(opacity<.035)discard;
+      gl_FragColor=vec4(pigment.rgb*(.68+.46*hair),opacity);
+    }`;
+
   function stage(renderer, plates) {
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(35,1,1,10000);
     const u = {
@@ -246,6 +281,9 @@
     }
     const blocks = instances(new T.BoxGeometry(1,1,1),count,blockShader);
     const leaves = instances(new T.PlaneGeometry(1,1,5,1),compact ? 58 : 112,leafShader,true);
+    const strokes=instances(new T.PlaneGeometry(1,1,48,1),compact?44:84,wash,true);
+    strokes.material.fragmentShader=dryInk;
+    strokes.renderOrder=1;
     leaves.renderOrder = 2;
     let frame = 0, lastTime = 0, flight = null, reveal = 0, clock = 0;
     let hoverX = 0, hoverY = 0, roll = 0, drag = null, pendingSize = true;
@@ -313,7 +351,7 @@
       if (!paused) clock += dt;
       let level = 0;
       if (flight) {
-        const t = paused ? 1 : clamp((now-flight.start)/1540);
+        const t = paused ? 1 : clamp((now-flight.start)/1980);
         if (!flight.switched && t>=.5) {
           setPlate(flight.to);
           flight.switched = true;
@@ -342,6 +380,7 @@
       u.rotationXY.value.y += (tiltY-u.rotationXY.value.y)*ease;
       u.cursor.value.lerp(focus, 1-Math.exp(-dt*14));
       blocks.visible = amount>.025;
+      strokes.visible=u.morph.value>.1 && u.morph.value<.9;
       renderer.render(scene,camera);
       if (!paused) redraw();
     }
@@ -420,7 +459,7 @@
         sizeObserver.disconnect();
         viewport.disconnect();
         cancelAnimationFrame(frame);
-        for(const mesh of [blocks,leaves]) {mesh.geometry.dispose();mesh.material.dispose();}
+        for(const mesh of [blocks,leaves,strokes]) {mesh.geometry.dispose();mesh.material.dispose();}
         renderer.dispose();
       }
     };
@@ -469,6 +508,19 @@
           ctx.fillStyle = 'rgba(36,13,9,.4)';
           ctx.fillRect(cell.x+cell.side*.73,cell.y,cell.side*.27,cell.side);
         }
+      }
+      if(t>.14 && t<.86){
+        ctx.save();ctx.translate(box.x,-box.y);
+        const pulse=Math.sin(Math.PI*t),d=Math.min(box.z,box.w);
+        ctx.globalAlpha=.74*pulse*pulse;
+        for(let j=0;j<64;j++){
+          ctx.save();ctx.rotate(j*1.24);ctx.scale(1,.28+.65*(j%9)/9);
+          const a=j*3.72-4.6*t;
+          ctx.strokeStyle=j%5===0?'#ff4024':j%3===1?'#988574':'#f9f1df';
+          ctx.lineWidth=d*(.001+.018*(j%8)/8)*pulse;
+          ctx.beginPath();ctx.arc(0,0,d*(.22+.16*(j%13)/13),a,a+pulse*1.8);ctx.stroke();ctx.restore();
+        }
+        ctx.restore();
       }
       const bits = paper.geometry.attributes.scatterSeed;
       for (let i=0;i<44;i++) {
