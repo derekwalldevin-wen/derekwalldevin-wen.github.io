@@ -16,7 +16,13 @@
  }
  function home(heading){
    const games=['river','wenjian','stack-rally'].map(id=>window.DEREK_WORKS.find(w=>w.id===id&&!w.hidden)).filter(Boolean);
-   document.getElementById('playroom').innerHTML=heading('Playable Worlds','游戏与交互','works','作品目录')+'<div class="desk-games">'+games.map(w=>'<article><a href="#works/'+w.id+'"><img loading="lazy" src="'+esc(w.image)+'" alt="'+esc(w.alt)+'"><h3>'+esc(w.title)+'</h3></a><p>'+esc(w.summary)+'</p><a class="text-link" '+(w.id==='river'?'href="#works/river"':ext+' href="'+esc(w.url)+'"')+'>'+(w.id==='river'?'看实机宣传片 · 96 秒':'在线试玩')+' ↗</a></article>').join('')+'</div>';
+   document.getElementById('playroom').innerHTML=heading('Playable Worlds','游戏与交互','works','作品目录')+'<div class="desk-games">'+games.map(w=>{
+     const play='<a class="text-link" '+ext+' href="'+esc(w.url)+'">'+esc(w.linkLabel||'在线试玩')+' ↗</a>';
+     const actions=w.id==='river'
+       ? '<div class="work-actions">'+play+'<a class="text-link" href="#works/river">看实录 · 96 秒 ↗</a></div>'
+       : play;
+     return '<article><a href="#works/'+w.id+'"><img loading="lazy" src="'+esc(w.image)+'" alt="'+esc(w.alt)+'"><h3>'+esc(w.title)+'</h3></a><p>'+esc(w.summary)+'</p>'+actions+'</article>';
+   }).join('')+'</div>';
    document.getElementById('readings').innerHTML=heading('Field Notes','创作方法','journal/reading','全部精选')+'<div class="desk-layout">'+print+'<div>'+['zh','x'].map(k=>groups[k].filter(e=>picks.some(id=>e.url.endsWith(id))).map(e=>row(e,k)).join('')).join('')+'<div class="desk-nav"><a href="#journal/reading/zh">更多知乎回答 →</a><a href="#journal/reading/x">更多 X 手记 →</a></div></div></div>';
  }
  window.SelectionDesk={read,home};
